@@ -1,10 +1,10 @@
-// Efeito de Header grudado (Sticky Header)
-window.addEventListener("scroll", function() {
-    const header = document.querySelector("header");
-    header.classList.toggle("sticky", window.scrollY > 50);
+// Header sticky
+window.addEventListener("scroll", () => {
+    document.querySelector("header")
+        .classList.toggle("sticky", window.scrollY > 40);
 });
 
-// Menu Mobile
+// Menu mobile
 const mobileMenu = document.getElementById("mobile-menu");
 const navList = document.querySelector(".nav-list");
 
@@ -12,200 +12,160 @@ mobileMenu.addEventListener("click", () => {
     navList.classList.toggle("active");
 });
 
-// Fecha o menu mobile quando clica em um link
-document.querySelectorAll(".nav-list li a").forEach(link => {
+document.querySelectorAll(".nav-list a").forEach(link => {
     link.addEventListener("click", () => {
         navList.classList.remove("active");
     });
 });
 
-// Efeito de Digitação (Typing Effect)
+// Typing
 const typingText = document.querySelector(".typing-text span");
-const words =["Full Stack", "Front-end", "Back-end", "de Software"];
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+const words = ["Full Stack", "Front-end", "Back-end", "de Software"];
+
+let w = 0, c = 0, del = false;
 
 function typeEffect() {
-    const currentWord = words[wordIndex];
-    
-    if (isDeleting) {
-        typingText.textContent = currentWord.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingText.textContent = currentWord.substring(0, charIndex + 1);
-        charIndex++;
+    let word = words[w];
+
+    typingText.textContent = del
+        ? word.substring(0, --c)
+        : word.substring(0, ++c);
+
+    let speed = del ? 80 : 120;
+
+    if (!del && c === word.length) {
+        speed = 1200;
+        del = true;
+    } else if (del && c === 0) {
+        del = false;
+        w = (w + 1) % words.length;
+        speed = 400;
     }
 
-    // Velocidade de digitação e deleção
-    let typeSpeed = isDeleting ? 100 : 150;
-
-    if (!isDeleting && charIndex === currentWord.length) {
-        typeSpeed = 1500; // Tempo de pausa após escrever a palavra
-        isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        typeSpeed = 500; // Tempo antes de começar a digitar a próxima palavra
-    }
-
-    setTimeout(typeEffect, typeSpeed);
+    setTimeout(typeEffect, speed);
 }
 
-// Inicia o efeito quando o documento carregar
-document.addEventListener("DOMContentLoaded", () => {
-    typeEffect();
-});
+document.addEventListener("DOMContentLoaded", typeEffect);
 
-// Animação de Scroll (Revelar elementos ao rolar a página)
-const revealElements = document.querySelectorAll('.skill-card, .project-card, .about-text');
+// Reveal scroll
+const elements = document.querySelectorAll('.skill-card, .project-card, .about-text');
 
-// Define estilos iniciais para os elementos que serão revelados
-revealElements.forEach(el => {
+elements.forEach(el => {
     el.style.opacity = '0';
-    el.style.transform = 'translateY(50px)';
-    el.style.transition = 'all 0.6s ease-out';
+    el.style.transform = 'translateY(40px)';
+    el.style.transition = '0.5s';
 });
 
-const revealOnScroll = () => {
-    const windowHeight = window.innerHeight;
-    revealElements.forEach(el => {
-        const elementTop = el.getBoundingClientRect().top;
-        if (elementTop < windowHeight - 100) {
+window.addEventListener('scroll', () => {
+    elements.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 80) {
             el.style.opacity = '1';
             el.style.transform = 'translateY(0)';
         }
     });
-};
-
-window.addEventListener('scroll', revealOnScroll);
-window.addEventListener('load', revealOnScroll); // Checa no carregamento inicial
-
-
-
-const canvas = document.getElementById('hero-canvas');
-const ctx = canvas.getContext('2d');
-const heroSection = document.querySelector('.hero');
-
-let particlesArray =[];
-let mouse = {
-    x: null,
-    y: null,
-    radius: 200 // Raio de alcance da teia do mouse
-};
-
-// Ajustar tamanho do canvas
-function resizeCanvas() {
-    canvas.width = heroSection.offsetWidth;
-    canvas.height = heroSection.offsetHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
-// Capturar a posição do mouse sobre a seção Hero
-heroSection.addEventListener('mousemove', function(event) {
-    const rect = heroSection.getBoundingClientRect();
-    mouse.x = event.clientX - rect.left;
-    mouse.y = event.clientY - rect.top;
 });
 
-// Tirar o efeito quando o mouse sai da tela
-heroSection.addEventListener('mouseleave', function() {
+// CANVAS OTIMIZADO
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+const hero = document.querySelector('.hero');
+
+let particles = [];
+let mouse = { x: null, y: null, radius: 120 };
+
+function resize() {
+    canvas.width = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+});
+
+hero.addEventListener('mouseleave', () => {
     mouse.x = null;
     mouse.y = null;
 });
 
-// Classe Partícula
 class Particle {
-    constructor(x, y, directionX, directionY, size, color) {
+    constructor(x, y, dx, dy, size) {
         this.x = x;
         this.y = y;
-        this.directionX = directionX;
-        this.directionY = directionY;
+        this.dx = dx;
+        this.dy = dy;
         this.size = size;
-        this.color = color;
     }
 
-    // Desenhar a partícula
     draw() {
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-        ctx.fillStyle = '#9d4edd'; // Roxo neon
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = '#9d4edd';
         ctx.fill();
     }
 
-    // Atualizar posição da partícula e fazer bater nas bordas
     update() {
-        if (this.x > canvas.width || this.x < 0) {
-            this.directionX = -this.directionX;
-        }
-        if (this.y > canvas.height || this.y < 0) {
-            this.directionY = -this.directionY;
-        }
+        if (this.x < 0 || this.x > canvas.width) this.dx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.dy *= -1;
 
-        this.x += this.directionX;
-        this.y += this.directionY;
+        this.x += this.dx;
+        this.y += this.dy;
+
         this.draw();
     }
 }
 
-// Iniciar array de partículas
-function initParticles() {
-    particlesArray =[];
-    // Define a quantidade de pontos com base no tamanho da tela (não colocar muito para não travar)
-    let numberOfParticles = (canvas.height * canvas.width) / 1000;
-    
-    // Limite máximo de partículas para telas muito grandes
-    if (numberOfParticles > 100) numberOfParticles = 200; 
+function init() {
+    particles = [];
 
-    for (let i = 0; i < numberOfParticles; i++) {
-        let size = (Math.random() * 3) + 1; // tamanho 1 a 3px
-        let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
-        let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
-        
-        // Velocidade e direção dos pontos
-        let directionX = (Math.random() * 0.2);
-        let directionY = (Math.random() * 0.2);
-        let color = '#9d4edd';
+    let count = Math.min(80, (canvas.width * canvas.height) / 9000);
 
-        particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+    for (let i = 0; i < count; i++) {
+        particles.push(new Particle(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height,
+            (Math.random() - 0.5) * 0.5,
+            (Math.random() - 0.5) * 0.5,
+            Math.random() * 2 + 1
+        ));
     }
 }
 
-// Conectar as linhas entre as partículas e o mouse
 function connect() {
-    let opacityValue = 1;
-    for (let a = 0; a < particlesArray.length; a++) {
-        for (let b = a; b < particlesArray.length; b++) {
-            
-            // Distância entre os próprios pontos
-            let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
-            + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
-            
-            if (distance < (canvas.width / 2) * (canvas.height / 2)) {
-                opacityValue = 1 - (distance / 15000);
-                // Define a cor da linha da teia (rgba para opacidade)
-                ctx.strokeStyle = `rgba(157, 78, 221, ${opacityValue})`; 
-                ctx.lineWidth = 1;
+    let max = 120;
+
+    for (let a = 0; a < particles.length; a++) {
+        for (let b = a + 1; b < particles.length; b++) {
+
+            let dx = particles[a].x - particles[b].x;
+            let dy = particles[a].y - particles[b].y;
+            let dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < max) {
+                ctx.strokeStyle = `rgba(157,78,221,${1 - dist / max})`;
+                ctx.lineWidth = 0.7;
+
                 ctx.beginPath();
-                ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                ctx.moveTo(particles[a].x, particles[a].y);
+                ctx.lineTo(particles[b].x, particles[b].y);
                 ctx.stroke();
             }
         }
-        
-        // Distância entre o Ponto e o Mouse
-        if (mouse.x != null && mouse.y != null) {
-            let dx = particlesArray[a].x - mouse.x;
-            let dy = particlesArray[a].y - mouse.y;
-            let distanceMouse = Math.sqrt(dx * dx + dy * dy);
 
-            if (distanceMouse < mouse.radius) {
-                let mouseOpacity = 1 - (distanceMouse / mouse.radius);
-                ctx.strokeStyle = `rgba(157, 78, 221, ${mouseOpacity})`;
-                ctx.lineWidth = 1.5;
+        if (mouse.x) {
+            let dx = particles[a].x - mouse.x;
+            let dy = particles[a].y - mouse.y;
+            let dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < mouse.radius) {
+                ctx.strokeStyle = `rgba(157,78,221,${1 - dist / mouse.radius})`;
+                ctx.lineWidth = 1;
+
                 ctx.beginPath();
-                ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                ctx.moveTo(particles[a].x, particles[a].y);
                 ctx.lineTo(mouse.x, mouse.y);
                 ctx.stroke();
             }
@@ -213,23 +173,18 @@ function connect() {
     }
 }
 
-// Loop de Animação
-function animateParticles() {
-    requestAnimationFrame(animateParticles);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
+function animate() {
+    requestAnimationFrame(animate);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    for (let i = 0; i < particlesArray.length; i++) {
-        particlesArray[i].update();
-    }
+    particles.forEach(p => p.update());
     connect();
 }
 
-// Inicializar e animar
-initParticles();
-animateParticles();
+init();
+animate();
 
-// Recarregar os pontos ao redimensionar a janela
-window.addEventListener('resize', function() {
-    resizeCanvas();
-    initParticles();
+window.addEventListener('resize', () => {
+    resize();
+    init();
 });
