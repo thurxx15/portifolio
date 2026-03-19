@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arthur Coelho | Portfólio TI</title>
+    <!-- Fontes e Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Arquivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Menu de Navegação -->
+    <header>
+        <a href="#home" class="logo">Arthur<span>. </span>Coelho<span>. </span></a>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#projects">Projetos</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section id="home" class="hero">
+        <canvas id="hero-canvas"></canvas> 
+        <div class="hero-content">
+            <h3>Olá, eu sou</h3>
+            <h1>Arthur Coelho</h1>
+            <h2 class="typing-text">Desenvolvedor <span></span><span class="cursor">|</span></h2>
+            <p>Transformando ideias complexas em soluções tecnológicas elegantes. Especialista em desenvolvimento de software e apaixonado por inovações em TI.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary">Ver Projetos</a>
+                <a href="#contact" class="btn secondary">Fale Comigo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre Mim -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre <span>Mim</span></h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Sou o Arthur Coelho, um profissional de Tecnologia da Informação focado em criar sistemas robustos, escaláveis e com a melhor experiência para o usuário.</p>
+                    <p>Minha jornada na tecnologia é movida pela curiosidade de entender a fundo como as arquiteturas funcionam, aplicando as melhores práticas de código limpo e metodologias ágeis para entregar valor real em cada projeto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Habilidades -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Minhas <span>Habilidades</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card"><i class="fab fa-html5"></i><h3>Front-end</h3><p>HTML, CSS, JS</p></div>
+                <div class="skill-card"><i class="fab fa-python"></i><h3>Back-end</h3><p> Python, PHP</p></div>
+                <div class="skill-card"><i class="fas fa-database"></i><h3>Banco de Dados</h3><p>MySQL</p></div>
+                <div class="skill-card"><i class="fab fa-git-alt"></i><h3>Versionamento</h3><p>Git, GitHub</p></div>
+                <div class="skill-card"><i class="fas fa-terminal"></i><h3>Ferramentas</h3><p>VS Code</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Projetos -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Meus <span>Projetos</span></h2>
+            <div class="projects-grid">
+                <!-- Projeto 1 -->
+                <div class="project-card">
+                    <div class="project-img p1"></div>
+                    <div class="project-info">
+                        <h3>Sistema ERP na Nuvem</h3>
+                        <p>Plataforma SaaS para gestão de pequenas e médias empresas com dashboard em tempo real.</p>
+                        <a href="#" class="btn-link">Acessar GitHub <i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <!-- Projeto 2 -->
+                <div class="project-card">
+                    <div class="project-img p2"></div>
+                    <div class="project-info">
+                        <h3>E-commerce Tech</h3>
+                        <p>Loja virtual completa de produtos eletrônicos com integração de pagamento por Stripe.</p>
+                        <a href="#" class="btn-link">Acessar GitHub <i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <!-- Projeto 3 -->
+                <div class="project-card">
+                    <div class="project-img p3"></div>
+                    <div class="project-info">
+                        <h3>API RESTful Financeira</h3>
+                        <p>API construída em Node.js com arquitetura de microsserviços e autenticação JWT.</p>
+                        <a href="#" class="btn-link">Acessar GitHub <i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em <span>Contato</span></h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> arthur.dev.c@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Brasil</p>
+                    <div class="social-links">
+                        <a href="https://linkedin.com/in/arthur-coelho-614925383/"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/thurxx15"><i class="fab fa-github"></i></a>
+                        <a href="https://discord.com/thurxx_15/758473216615645206"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Arthur Coelho. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Arquivo JS -->
+    <script src="script.js"></script>
+</body>
+</html>
